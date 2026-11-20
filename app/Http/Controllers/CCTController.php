@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\CCT;
+use Inertia\Inertia;
+use App\Http\Resources\CctCollection;
 use Illuminate\Http\Request;
 
 class CctController extends Controller
@@ -15,7 +17,12 @@ class CctController extends Controller
     public function index()
     {
         $this->authorize('viewAny', Cct::class);
-        return response()->json('Hello', 200);
+        return Inertia::render('Solicitudes/ListSolicitudes', [
+            'solicitudes' => new CctCollection(
+                Cct::where(1, '=', 1)
+            )->OrderBy('cct', 'asc')
+                ->paginate(config('openlink.perpage'))
+        ]);
     }
 
     /**
