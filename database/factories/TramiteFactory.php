@@ -25,6 +25,8 @@ class TramiteFactory extends Factory
             'tipo_usuario' => 'interno',
             'departamento_id' => 1,
             'by' => 1,
+            'ser_recibido' => 'documento',
+            'tipo' => 'tramite',
             'activo' => true
         ];
     }

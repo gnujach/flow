@@ -34,18 +34,31 @@ class HandleInertiaRequests extends Middleware
      * @param \Illuminate\Http\Request $request
      * @return array
      */
-    public function share(Request $request): array
-    {
-        return array_merge(parent::share($request), [
-            'recaptcha_site_key' => config('services.google_recaptcha.site_key'),
-            'auth' => function () {
-                $user = auth()->user();
-                return $user ? [
-                    'roles' => $user->getRoleNames(),
-                    'permissions' => $user->getAllPermissions()->pluck('name'),
+    
+public function share(Request $request): array
+{
+    return array_merge(parent::share($request), [
+        'recaptcha_site_key' => config('services.google_recaptcha.site_key'),
 
-                ] : null;
-            }
-        ]);
-    }
+        // Compatibilidad con Jetstream y componentes actuales
+        'auth' => function () use ($request) {
+            $user = $request->user();
+
+            return [
+                'user' => $user,
+                'roles' => $user ? $user->getRoleNames() : [],
+                'permissions' => $user
+                    ? $user->getAllPermissions()->pluck('name')
+                    : [],
+            ];
+        },
+
+        // Conservamos la propiedad anterior para no romper
+        // los componentes que utilizan $page.props.user
+        'user' => function () use ($request) {
+            return $request->user();
+        },
+    ]);
+}
+
 }

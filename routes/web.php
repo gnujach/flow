@@ -138,5 +138,5 @@ Route::middleware('auth:sanctum')->name('admin.')->prefix('admin')->group(functi
 
 Route::get('/auth/facebook', [SocialController::class, 'redirectFacebook']);
 Route::get('/auth/facebook/callback', [SocialController::class, 'callbackFacebook']);
-Route::get('/login/azure', '\App\Http\Middleware\Azure@azure');
-Route::get('/login/azurecallback', '\App\Http\Middleware\Azure@azurecallback');
+// Route::get('/login/azure', '\App\Http\Middleware\Azure@azure');
+// Route::get('/login/azurecallback', '\App\Http\Middleware\Azure@azurecallback');

@@ -2,6 +2,7 @@
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 use Inertia\Testing\AssertableInertia as Assert;
+use App\Models\User;
 
 beforeEach(function () {
     //Creamos el Rol y permisos asociados al usuario

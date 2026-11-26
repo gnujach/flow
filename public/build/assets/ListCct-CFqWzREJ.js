@@ -1,0 +1,1 @@
+import{_ as t}from"./_plugin-vue_export-helper-DlAUqK2U.js";import{e,o}from"./app-DA_Org9R.js";/* empty css            */const r={setup(){return{}}};function s(c,n,p,a,_,i){return o(),e("div")}const d=t(r,[["render",s]]);export{d as default};

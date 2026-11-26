@@ -18,10 +18,13 @@ class User extends Authenticatable
     use HasApiTokens;
     use HasFactory;
     use HasProfilePhoto;
-    use HasTeams;
+    // use HasTeams;
     use Notifiable;
     use TwoFactorAuthenticatable;
-    use HasRoles;
+    // use HasRoles;
+    use HasTeams, HasRoles {
+    HasTeams::teams insteadof HasRoles;
+}
     use HasUuid;
 
     /**

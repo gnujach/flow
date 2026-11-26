@@ -30,7 +30,7 @@ beforeEach(function () {
 it('user_with_rol_admin_can_view_user_list', function () {
     $this->withoutExceptionHandling();
     $request = $this->actingAs($this->user)->get('/admin/usuarios/')->assertInertia(
-        fn (Assert $page) => $page
+        fn(Assert $page) => $page
             ->component('Users/ListUsers')
             ->has('users')
     );
@@ -48,7 +48,7 @@ it('user_with_rol_admin_can_view_user_list', function () {
 it('user_with_rol_admin_can_edit_user', function () {
     $user = User::factory()->create();
     $response = $this->actingAs($this->user)->get("/admin/usuarios/{$user->uuid}/edit")->assertInertia(
-        fn (Assert $page) => $page
+        fn(Assert $page) => $page
             ->component('Users/EditUser')
             ->has('user')
     );
@@ -61,13 +61,28 @@ it('user_with_rol_admin_can_edit_user', function () {
  */
 
 it('user_with_rol_admin_can_update_user', function () {
-    // $this->withoutExceptionHandling();
+    $this->withoutExceptionHandling();
     $attributes = User::factory()->create();
     $puesto = Puesto::factory()->create();
     $departamento = Departamento::factory()->create();
-    $attributesUpdate = ['puesto_id' => $puesto->uuid,  'departamento_id' => $departamento->uuid];
-    $response = $this->actingAs($this->user)->put("/admin/usuarios/{$attributes->uuid}/update", $attributesUpdate);
-    $response->assertStatus(201);
+    $centro = Centro::factory()->create();
+    
+    $attributesUpdate = [
+        'puesto_id' => $puesto->uuid,
+        'departamento_id' => $departamento->uuid,
+        'centro_id' => $centro->uuid,
+    ];
+
+    $response = $this->actingAs($this->user)
+        ->put("/admin/usuarios/{$attributes->uuid}/updatetrabajo", $attributesUpdate);
+
+    $response->assertRedirect(route('admin.usuarios/'));
+
+    $this->assertDatabaseHas('users', [
+        'id' => $attributes->id,
+        'puesto_id' => $puesto->uuid,
+        'departamento_id' => $departamento->uuid,
+    ]);
 });
 
 /**

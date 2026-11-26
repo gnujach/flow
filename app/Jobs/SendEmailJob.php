@@ -34,6 +34,16 @@ class SendEmailJob implements ShouldQueue
      */
     public function handle()
     {
+        // No enviar correos fuera de producción
+        if (! app()->environment('production')) {
+            Log::info('Envío de correo omitido: entorno distinto a producción.', [
+                'environment' => app()->environment(),
+                'folio' => $this->details['folio'] ?? null,
+            ]);
+
+            return;
+        }
+
         $maildata = [
             'title' => 'Sistema de seguimiento a trámites USAE San Luis de la Paz Flow',
             'url' => 'https://flow.open-link.net',

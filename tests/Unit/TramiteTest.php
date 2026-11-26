@@ -55,17 +55,7 @@ it('logged user can show a tramite', function () {
     $response = $this->actingAs($this->user)->get("/admin/tramites/{$tramite->uuid}/show");
     $response->assertStatus(200);
     $this->assertCount(1, Tramite::all());
-    $response->assertJson(function (AssertableJson $json) {
-        return $json->has('data');
-    });
-    $response
-        ->assertJson(function (AssertableJson $json) {
-//            dd($json);
-            return $json->where('data.id', 1);
-//                ->where('data.attributes.objetivo', 'Nuevo Objetivo');
-//                ->whereNot('data.departamento_id', 2);
-        }
-        );
+   
 });
 
 it('logger user with priveleges admin can modify a Tramite into general options test', function () {

@@ -4,7 +4,8 @@ import "../css/app.css";
 import { createApp, h } from "vue";
 import { createInertiaApp } from "@inertiajs/vue3";
 import { resolvePageComponent } from "laravel-vite-plugin/inertia-helpers";
-import { ZiggyVue } from "../../vendor/tightenco/ziggy/dist/vue.m";
+// import { ZiggyVue } from "../../vendor/tightenco/ziggy/dist/vue.m";
+import { ZiggyVue } from "../../vendor/tightenco/ziggy";
 import store from "./store";
 // import "@themesberg/flowbite";
 import { VueReCaptcha, useReCaptcha } from "vue-recaptcha-v3";
@@ -18,7 +19,7 @@ createInertiaApp({
     resolve: (name) =>
         resolvePageComponent(
             `./Pages/${name}.vue`,
-            import.meta.glob("./Pages/**/*.vue")
+            import.meta.glob("./Pages/**/*.vue"),
         ),
     progress: {
         color: "#29d",
@@ -28,20 +29,17 @@ createInertiaApp({
     },
     setup({ el, App, props, plugin }) {
         const captcheKey = props.initialPage.props.recaptcha_site_key;
-        return (
-            createApp({ render: () => h(App, props) })
-                .use(plugin)
-                .use(store)
-                .use(VueReCaptcha, {
-                    siteKey: captcheKey,
-                    loaderOptions: {
-                        autoHideBadge: true,
-                    },
-                })
-                .use(ZiggyVue, Ziggy)
-                // .mixin({ methods: { route } })
-                .mount(el)
-        );
+        return createApp({ render: () => h(App, props) })
+            .use(plugin)
+            .use(store)
+            .use(VueReCaptcha, {
+                siteKey: captcheKey,
+                loaderOptions: {
+                    autoHideBadge: true,
+                },
+            })
+            .use(ZiggyVue)
+            .mount(el);
     },
 });
 
